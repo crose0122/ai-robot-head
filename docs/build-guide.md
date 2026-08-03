@@ -253,6 +253,25 @@ The **EZ-InMoov** is the best starting point. It's a simplified remix of Gael La
 
 **Eye mechanism:** ServoGearV3 on servo drives MainGearV3 which pans the eye assembly left/right. EyeHingeCurveV1 provides tilt. Eyes are mechanical linkage — no camera needed for Phase 1.
 
+### Filament Colors (Chris's inventory)
+
+| Part | Color | Material |
+|------|-------|----------|
+| Skull shell (all visible parts) | Silver | PLA |
+| Jaw | Silver | PLA |
+| Eyes (eyeball inserts, eye frame) | Black | PLA |
+| Neck (internal) | Black or Brown | PLA |
+| Gears/mechanism (internal) | Black | PLA |
+| Voice Box (speaker mount) | Silver | PLA |
+| Eyebrows (custom) | Orange | TPU — flex gives personality |
+| Desk stand | Black | PLA |
+
+**Overall look:** Silver skull, black eyes, orange eyebrows. Johnny 5 meets C-3PO.
+
+**Available filaments (Chris's inventory):** Red, Silver, Bronze, Gold, Black, Wood (brown), Blue, Green, Glow-in-the-dark, Gold, Purple (color-shifting), Blue PLA, Blue PETG, Orange TPU, Purple TPU, Blue TPU, Black Carbon Fiber, Nylon (white?)
+
+**Backup if silver doesn't slice well:** Gold skull with black eyes.
+
 ### Print Settings
 
 - **Printer:** Creality K1 at 192.168.1.37
