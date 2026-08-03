@@ -171,52 +171,152 @@ This frees up GPIO12-18 for other uses and allows 16 servos.
 
 ---
 
-## 5. 3D PRINTING & MECHANICAL DESIGN
+## 5. 3D PRINTING & MECHANICAL DESIGN — BLUEPRINTS
 
-### Head Shell Options (ranked)
+### Recommended: EZ-InMoov Robot Head
 
-1. **InMoov Head** — proven design, 10+ years of community, servo-driven jaw + eyes. Free STLs. Best documentation.
-   - Download: https://inmoov.fr
-   - EZ-InMoov simplified version: https://www.printables.com/model/516327-ez-inmoov-robot-head
-   - Needs: 4 standard servos + 5 micro servos (9g)
-   - Print time: ~15-20 hours total
+The **EZ-InMoov** is the best starting point. It's a simplified remix of Gael Langevin's original InMoov head, designed by EZ-Robot with cleaner assembly, fewer parts, and standard servo sizes. 10+ years of community, 12k downloads on Printables, full assembly PDF.
 
-2. **Johnny 5** (already printing) — decorative shelf model, not animatronic. But could be the shell we modify — cut open the head, mount servos inside.
+**Why EZ-InMoov over original InMoov:**
+- Simplified assembly (fewer printed parts)
+- Standard servo sizes (HDD standard + micro 9g — our SG90s fit)
+- Built-in speaker mount ("Voice Box" part)
+- Camera mount option (for future ESP32-CAM)
+- Full assembly instructions PDF with parts list
+- CC-BY-NC license (free to print, non-commercial)
 
-3. **Stack-chan body** — cute, compact, 2-servo pan/tilt. If we want small and simple. https://github.com/m5stack/StackChan
+### STL Sources
 
-4. **Custom design** — design in Fusion 360 (free for hobby). Most work but most flexibility.
+| Source | URL | Notes |
+|--------|-----|-------|
+| **Printables (primary)** | https://www.printables.com/model/516327-ez-inmoov-robot-head | 41 files, 12k downloads |
+| **Thingiverse (mirror)** | https://www.thingiverse.com/thing:6030262/files | Same files, backup |
+| **EZ-Robot (instructions)** | https://www.ez-robot.com/store/p86/ez-inmoov-robot-head.html | Assembly PDF + video |
+| **Original InMoov** | https://inmoov.fr/head-3 | Full head + neck + jaw STLs |
+| **InMoov Neck/Jaw** | https://inmoov.fr/neck-and-jaw | Neck mechanism + jaw assembly |
+| **InMoov Calibrator** | https://inmoov.fr/wp-content/uploads/2019/01/Calibrator.stl | PRINT THIS FIRST — checks fit |
 
-### Servo Layout (InMoov-style, 6 DOF)
+### EZ-InMoov Parts List (from assembly PDF)
 
-| Servo # | Function | Type | Range |
-|---------|----------|------|-------|
-| 1 | Head pan (left/right) | Standard | 180° |
-| 2 | Head tilt (up/down) | Standard | 180° |
-| 3 | Jaw open/close | Micro SG90 | 60° |
-| 4 | Left eyebrow | Micro SG90 | 45° |
-| 5 | Right eyebrow | Micro SG90 | 45° |
-| 6 | Eye pan (look L/R) | Micro SG90 | 60° |
+3D printed parts (white = visible, any color = internal):
 
-**Jaw mechanism:** Cam or linkage — servo rotates a cam that pushes the jaw open. Spring returns it closed. See InMoov jaw STL.
+| Part | Qty | Color | Role |
+|------|-----|-------|------|
+| JawV5 | 1 | White | Moving jaw |
+| JawHingeV1_wide | 1 | White | Jaw hinge mount |
+| JawPistonV2 | 1 | White | Jaw push rod (cam to jaw) |
+| JawSupportV2 | 1 | White | Jaw servo mount |
+| TopMouthV5 | 1 | White | Upper mouth / fixed |
+| TopSkullLeftV5 | 1 | White | Left skull plate |
+| TopSkullRightV5 | 1 | White | Right skull plate |
+| TopBackSkullV5 | 1 | White | Back skull plate |
+| LowBackV6 | 1 | White | Lower back skull |
+| SideHearV5 | 1 | White | Side ear panel |
+| NeckPlateV3 | 1 | White | Neck base plate |
+| NeckPlateHighV3 | 1 | White | Neck upper plate |
+| NeckJointLowerV5 | 1 | White | Neck joint |
+| NeckV3 | 1 | White | Neck body |
+| NeckPistonFrontV2 | 1 | Black | Front neck piston |
+| EyeBallinsertV2 | 2 | White | Eyeball holders |
+| EyeglassV5 | 1 | White | Eye frame |
+| EyeHingeLeftV3 | 1 | Any | Left eye hinge |
+| EyeHingeRightV3 | 1 | Any | Right eye hinge |
+| EyeHingeCurveV1 | 1 | Any | Eye curve linkage |
+| EyeSupportV6 | 1 | Any | Eye servo mount |
+| EyeHolderV1 | 1 | Any | Eye holder |
+| ServoGearV3 | 1 | White | Eye gear |
+| MainGearV3 | 1 | White | Eye main gear |
+| RingV3 | 1 | Any | Gear ring |
+| VoiceBoxV1 | 1 | White | **Speaker mount — we need this** |
+| PivotCupV2 | 2 | Any | Pivot cups |
+| SkullServoV2 | 1 | Any | Skull servo mount |
+| BatterySupportV1 | 1 | Any | Battery/PSU mount |
+| PowerClipV1 | 1 | Any | Power cable clip |
+| Head_Stand | 1 | Black | Desk stand |
 
-**Eyebrow mechanism:** Servo horns attached to eyebrow pieces via push rods. Tilt for angry/sad/neutral expressions.
+**Total: ~30 printed parts**
 
-### Printing Plan
+### Servo Layout (EZ-InMoov — 6 DOF)
 
-| Part | Print Time | Filament | Notes |
-|------|-----------|----------|-------|
-| Head base/skull | ~6h | PLA | Structural, 20% infill |
-| Jaw + mechanism | ~2h | PLA | Needs supports |
-| Eyebrow mechanism | ~1h | PLA | Small, fiddly |
-| Eye mount | ~2h | PLA | Holds eye servos |
-| Neck/pan-tilt | ~3h | PLA | Structural, 30% infill |
-| Face plate | ~4h | PLA | Cosmetic |
-| Total | ~18h | ~150g | |
+| Servo # | Function | Type | EZ-InMoov Part | Range |
+|---------|----------|------|----------------|-------|
+| 1 | Head pan (left/right) | HDD Standard | NeckPlate + NeckJointLower | 180° |
+| 2 | Jaw open/close | Micro 9g (SG90) | JawSupport + JawPiston | 60° |
+| 3 | Eye pan (look L/R) | Micro 9g (SG90) | ServoGear + MainGear | 60° |
+| 4 | Eye tilt (up/down) | Micro 9g (SG90) | EyeHinge + EyeSupport | 45° |
+| 5 | Left eyebrow (custom) | Micro 9g (SG90) | Custom mount | 45° |
+| 6 | Right eyebrow (custom) | Micro 9g (SG90) | Custom mount | 45° |
 
-**Printer:** Creality K1 at 192.168.1.37
-**Slicer:** OrcaSlicer on RecRoomRig, 0.16mm Optimal, tree supports
-**Skill:** `3d-printing` — full pipeline (slice → upload → print → monitor)
+**Note:** EZ-InMoov doesn't have eyebrows in the original design. We'll add those as a custom modification — small servo horns on push rods through the skull plates. Simple 3D-printed brackets.
+
+**Jaw mechanism:** Servo rotates JawPistonV2 (a cam/push rod) that pushes the jaw open. Spring returns it closed. Sync jaw movement to TTS audio amplitude for lip-sync effect.
+
+**Eye mechanism:** ServoGearV3 on servo drives MainGearV3 which pans the eye assembly left/right. EyeHingeCurveV1 provides tilt. Eyes are mechanical linkage — no camera needed for Phase 1.
+
+### Print Settings
+
+- **Printer:** Creality K1 at 192.168.1.37
+- **Slicer:** OrcaSlicer on RecRoomRig, 0.16mm Optimal
+- **Supports:** Tree (auto)
+- **Infill:** 30% (InMoov spec — structural parts need it)
+- **Wall thickness:** 2.5mm (InMoov spec)
+- **Brim:** Yes on big parts to avoid warping
+- **Raft:** No
+- **Horizontal expansion:** -0.15 (InMoov recommendation for fit)
+- **Filament:** PLA, ~150g total
+- **Skill:** `3d-printing` — full pipeline (slice → upload → print → monitor)
+
+**IMPORTANT:** Print the Calibrator.stl FIRST to check if parts will fit on the K1. If parts are too tight, adjust horizontal expansion in OrcaSlicer.
+
+### Printing Plan (EZ-InMoov, batched for K1 bed)
+
+| Batch | Parts | Est. Time | Notes |
+|-------|-------|-----------|-------|
+| 1 | Calibrator (test fit) | 30 min | Print first, check fit |
+| 2 | NeckV3, NeckPlateV3, NeckPlateHighV3, NeckJointLowerV5 | 4h | Structural neck |
+| 3 | TopSkullLeftV5, TopSkullRightV5, TopBackSkullV5, LowBackV6, SideHearV5 | 6h | Skull shell |
+| 4 | JawV5, JawHingeV1, JawPistonV2, JawSupportV2, TopMouthV5 | 3h | Jaw mechanism |
+| 5 | EyeBallinsertV2 x2, EyeglassV5, EyeHingeL/R, EyeHingeCurve, EyeSupport, EyeHolder | 3h | Eye mechanism |
+| 6 | ServoGearV3, MainGearV3, RingV3, VoiceBoxV1, PivotCupV2 x2 | 2h | Gears + speaker |
+| 7 | Custom eyebrow brackets (design TBD) | 1h | Custom mod |
+| **Total** | **~30 parts** | **~20h** | |
+
+### Alternative: Original InMoov (if EZ-InMoov doesn't fit K1)
+
+The K1 build volume is 220x220x250mm. InMoov parts are designed for 12x12x12cm minimum. Both should fit. But if any parts are too large:
+- Download from https://inmoov.fr/inmoov-stl-parts-viewer/?bodyparts=Skull-and-Ears
+- Print the Calibrator first
+- Scale parts down 5-10% if needed (may require smaller servos)
+
+### Wiring Routing (inside head)
+
+```
+ESP32 mounted inside skull on BatterySupportV1
+    ├── I2S mic (INMP441) → mounted in VoiceBoxV1 (speaker area, front-facing)
+    ├── I2S amp (MAX98357A) → mounted in VoiceBoxV1 next to speaker
+    ├── Speaker → VoiceBoxV1 (ported enclosure for sound)
+    ├── PCA9685 → mounted on NeckPlateV3 (I2C to ESP32)
+    │   ├── Ch0: Neck pan servo
+    │   ├── Ch1: Jaw servo
+    │   ├── Ch2: Eye pan servo
+    │   ├── Ch3: Eye tilt servo
+    │   ├── Ch4: Left eyebrow servo
+    │   └── Ch5: Right eyebrow servo
+    └── Power: 5V 3A USB-C through NeckV3 (cable channel)
+```
+
+### Assembly Order
+
+1. Print Calibrator → check fit
+2. Print + assemble neck mechanism (pan servo)
+3. Print + assemble jaw mechanism (jaw servo + piston + hinge)
+4. Print + assemble eye mechanism (eye servos + gears + hinges)
+5. Print skull shell, mount on neck
+6. Install ESP32 + PCA9685 + wiring inside skull
+7. Install speaker + amp + mic in VoiceBox
+8. Custom: print and install eyebrow brackets
+9. Cable management — route all wires through neck
+10. Test: power on, WiFi connect, servo test, audio test
 
 ---
 
